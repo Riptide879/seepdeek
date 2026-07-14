@@ -340,9 +340,15 @@
   font-size: clamp(2rem, 7vmin, 5.4rem);
 }
 
+.video-loop-shell:fullscreen .video-loop-copy,
+.video-loop-shell:fullscreen .video-loop-copy h2,
 .video-loop-shell:fullscreen .video-loop-body,
 .video-loop-shell:fullscreen .video-loop-copy .telemetry-line {
-  max-width: 72%;
+  max-width: none;
+}
+
+.video-loop-shell:fullscreen .video-loop-body,
+.video-loop-shell:fullscreen .video-loop-copy .telemetry-line {
   font-size: clamp(0.82rem, 2.1vmin, 1.22rem);
 }
 
@@ -512,12 +518,25 @@
 
   .video-loop-shell:fullscreen .video-loop-body,
   .video-loop-shell:fullscreen .video-loop-copy .telemetry-line {
-    max-width: 72%;
+    max-width: none;
     font-size: 0.9rem;
     line-height: 1.35;
   }
 
   .video-loop-shell:fullscreen .video-loop-body {
     margin-block: 8px;
+  }
+}
+
+@media (min-aspect-ratio: 4 / 3) {
+  .video-loop-shell:fullscreen .video-loop-copy h2 {
+    font-size: clamp(2rem, 2.9vw, 4.25rem);
+    text-wrap: nowrap;
+    white-space: nowrap;
+  }
+
+  .video-loop-shell:fullscreen .video-loop-body,
+  .video-loop-shell:fullscreen .video-loop-copy .telemetry-line {
+    white-space: nowrap;
   }
 }
