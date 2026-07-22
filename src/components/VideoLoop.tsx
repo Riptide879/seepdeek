@@ -105,7 +105,7 @@ function videoPlayerReducer(state: VideoPlayerState, action: VideoPlayerAction):
       if (firstReadyIndex === -1) {
         return {
           ...state,
-          playbackMessage: 'Add the three documented MP4 files to enable playback.',
+          playbackMessage: `Add the ${videoLoopSegments.length} documented MP4 files to enable playback.`,
           wantsPlayback: false,
         }
       }
@@ -211,7 +211,7 @@ function describeAvailability(availability: readonly SegmentAvailability[]): str
   const invalidCount = availability.filter((status) => status === 'invalid').length
 
   if (readyCount === totalCount) {
-    return 'All three local segments are ready.'
+    return `All ${totalCount} local segments are ready.`
   }
 
   if (invalidCount > 0) {
@@ -219,7 +219,7 @@ function describeAvailability(availability: readonly SegmentAvailability[]): str
   }
 
   if (readyCount === 0) {
-    return 'Awaiting the three generated MP4 files.'
+    return `Awaiting the ${totalCount} generated MP4 files.`
   }
 
   return `${readyCount} of ${totalCount} local segments ready.`
@@ -245,6 +245,7 @@ export function VideoLoop() {
   const [manualAnnouncement, setManualAnnouncement] = useState('')
   const [isFullscreen, setIsFullscreen] = useState(false)
   const [fullscreenError, setFullscreenError] = useState<string | null>(null)
+  const [transitionSerial, setTransitionSerial] = useState(0)
   const shellRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
   const presentationButtonRef = useRef<HTMLButtonElement>(null)
@@ -272,6 +273,7 @@ export function VideoLoop() {
       }
 
       dispatchPlayerAction({ type: 'select', segmentIndex })
+      setTransitionSerial((currentSerial) => currentSerial + 1)
       announceSegment(segmentIndex)
     },
     [announceSegment],
@@ -382,6 +384,7 @@ export function VideoLoop() {
     }
 
     dispatchPlayerAction({ type: 'advance', segmentIndex: nextIndex })
+    setTransitionSerial((currentSerial) => currentSerial + 1)
   }
 
   function handleVideoError(segmentIndex: number) {
@@ -457,12 +460,17 @@ export function VideoLoop() {
       <header className="video-loop-intro section-shell">
         <div>
           <h1 id="video-loop-title">{siteCopy.videoTitle}</h1>
+          <p className="video-loop-deck">
+            Two connected trilogies. Six ten-second reels. One fictional model distilled from
+            frontier models, distilled models, and distilled models distilled from other distilled
+            models until provenance becomes a tasteful gradient.
+          </p>
         </div>
       </header>
 
       <div className="video-loop-shell" ref={shellRef}>
         <div
-          className="video-loop-stage"
+          className={`video-loop-stage video-loop-stage--${activeSegment.transitionStyle}`}
           ref={stageRef}
           tabIndex={0}
           aria-label={`Video loop stage. Use left and right arrow keys to change reels, or Space to play and pause.${
@@ -509,6 +517,15 @@ export function VideoLoop() {
           ) : null}
 
           <div className="video-loop-scrim" />
+          {transitionSerial > 0 ? (
+            <div
+              key={transitionSerial}
+              className={`video-loop-transition video-loop-transition--${activeSegment.transitionStyle}`}
+              aria-hidden="true"
+            >
+              <span />
+            </div>
+          ) : null}
           <div className="video-loop-overlay">
             <div className="video-loop-masthead">
               <span className="slide-brand slide-brand--light">
@@ -516,6 +533,7 @@ export function VideoLoop() {
               </span>
             </div>
             <div className="video-loop-copy">
+              <p className="video-loop-chapter">{activeSegment.chapter}</p>
               <h2>{activeSegment.title}</h2>
               <p className="video-loop-body">{activeSegment.body}</p>
               <TelemetryLine items={activeSegment.telemetry} />
@@ -566,7 +584,10 @@ export function VideoLoop() {
                 onClick={() => selectSegment(index)}
               >
                 <span>{String(index + 1).padStart(2, '0')}</span>
-                <strong>{segment.title}</strong>
+                <span className="video-selector-copy">
+                  <small>{segment.reel}</small>
+                  <strong>{segment.title}</strong>
+                </span>
                 <small>{availability[index]}</small>
               </button>
             ))}

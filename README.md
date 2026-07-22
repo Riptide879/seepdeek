@@ -1,6 +1,8 @@
 # SeepDeek
 
-SeepDeek is an independent interactive parody of an artificial-intelligence lab from a pessimistic timeline. The site combines a product landing page, an eleven-scene looping archive, and a three-part video-loop handoff for Gemini Veo footage. It is not affiliated with any referenced company.
+SeepDeek is an independent interactive parody of an artificial-intelligence lab from a pessimistic
+timeline. The site combines a product landing page, an eleven-scene looping archive, and two
+three-part video loops for Gemini Veo footage. It is not affiliated with any referenced company.
 
 Reading time: approximately four minutes.
 
@@ -74,12 +76,14 @@ Fullscreen presentation mode hides the timing field while retaining its last val
 
 ## Demo assets
 
-The Demo tab expects three ten-second H.264 MP4 web masters in `public/assets/video-loop/`. It
+The Demo tab expects six ten-second H.264 MP4 web masters across `public/assets/video-loop/` and
+`public/assets/video-loop-2/`. It
 accepts 16:9 video at 1280×720 or larger when the duration is within one 24 fps frame of ten
 seconds, and it always mutes playback. Current Veo 3.1 generations run for eight seconds at 1080p,
 so the production guide adds a deterministic two-second terminal-frame hold. Exact filenames,
 continuity instructions, Veo prompts, overlay copy, and acceptance checks are defined in
-[`docs/GEMINI_VEO_LOOP_PROMPTS.md`](docs/GEMINI_VEO_LOOP_PROMPTS.md). The interface checks local
+[`docs/GEMINI_VEO_LOOP_PROMPTS.md`](docs/GEMINI_VEO_LOOP_PROMPTS.md) and
+[`docs/GEMINI_VEO_LOOP_2_PROMPTS.md`](docs/GEMINI_VEO_LOOP_2_PROMPTS.md). The interface checks local
 media availability when it loads and shows an intentional “Awaiting transmission” panel for missing
 segments. Adding correctly named files and refreshing the page requires no source-code change.
 
@@ -101,6 +105,7 @@ The production site targets the current and previous major versions of Chrome, E
 - [License notice](LICENSE)
 - [Asset provenance and image prompts](docs/ASSET_PROVENANCE.md)
 - [Gemini Veo video-loop prompts](docs/GEMINI_VEO_LOOP_PROMPTS.md)
+- [Gemini Veo video-loop 2 prompts](docs/GEMINI_VEO_LOOP_2_PROMPTS.md)
 
 ## Trademark and content notice
 

@@ -19,6 +19,9 @@ const VERIFIED_VIDEO_SOURCE_ORDER = [
   '/assets/video-loop/seepdeek-loop-02-governance-review.mp4',
   '/assets/video-loop/seepdeek-loop-03-graceful-deployment.mp4',
   '/assets/video-loop/seepdeek-loop-01-synthetic-provenance.mp4',
+  '/assets/video-loop-2/SeepDeek-Loop2-1.mp4',
+  '/assets/video-loop-2/SeepDeek-Loop2-2.mp4',
+  '/assets/video-loop-2/SeepDeek-Loop2-3.mp4',
 ] as const
 
 function loadValidVideoMaster(video: HTMLVideoElement) {
@@ -343,7 +346,9 @@ describe('SeepDeek application', () => {
     expect(window.location.hash).toBe('#video')
     expect(document.title).toBe('Demo — SeepDeek')
     expect(
-      screen.getByRole('main', { name: 'Thirty seconds to launch. Rollback not included.' }),
+      screen.getByRole('main', {
+        name: 'Sixty seconds of inherited intelligence. Receipts not included.',
+      }),
     ).toHaveFocus()
     expect(screen.getByRole('link', { name: 'Demo' })).toHaveAttribute('aria-current', 'page')
     await waitFor(() => expect(screen.getByText('Awaiting transmission')).toBeInTheDocument())
@@ -354,7 +359,7 @@ describe('SeepDeek application', () => {
     expect(container.querySelector('.video-loop-reel-meta')).not.toBeInTheDocument()
     expect(container.querySelector('.video-loop-stage .slide-brand--light')).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Play loop' })).toBeDisabled()
-    expect(screen.getByText('Awaiting the three generated MP4 files.')).toBeInTheDocument()
+    expect(screen.getByText('Awaiting the 6 generated MP4 files.')).toBeInTheDocument()
   })
 
   it('preloads ready video segments and loops them in order without automatic announcements', async () => {
@@ -372,14 +377,19 @@ describe('SeepDeek application', () => {
       'video-loop-media video-loop-media--push-in',
       'video-loop-media video-loop-media--side-drift',
       'video-loop-media video-loop-media--rise',
+      'video-loop-media video-loop-media--orbit',
+      'video-loop-media video-loop-media--data-rush',
+      'video-loop-media video-loop-media--pull-out',
     ])
     videos.forEach((video) => loadValidVideoMaster(video))
     await waitFor(() =>
-      expect(screen.getByText('All three local segments are ready.')).toBeInTheDocument(),
+      expect(screen.getByText('All 6 local segments are ready.')).toBeInTheDocument(),
     )
     const videoTelemetry = container.querySelector('.video-loop-copy .telemetry-line')
     expect(videoTelemetry?.tagName).toBe('P')
-    expect(videoTelemetry).toHaveTextContent('Source confidence 99.4% · Source memory 0.6%')
+    expect(videoTelemetry).toHaveTextContent(
+      'Generations of distillation yes · Original thought statistically adjacent',
+    )
     expect(videoTelemetry?.querySelectorAll('strong')).toHaveLength(2)
     await waitFor(() => expect(playSpy).toHaveBeenCalledTimes(1))
     expect(container.querySelectorAll('.video-loop-media.is-playing')).toHaveLength(1)
@@ -389,7 +399,9 @@ describe('SeepDeek application', () => {
     fireEvent.ended(videos[0] as HTMLVideoElement)
     await waitFor(() =>
       expect(
-        screen.getByRole('heading', { name: 'Alignment passed the presentation.' }),
+        screen.getByRole('heading', {
+          name: 'One model teaches another model what a third model meant.',
+        }),
       ).toBeInTheDocument(),
     )
     expect(playSpy).toHaveBeenCalledTimes(2)
@@ -401,7 +413,7 @@ describe('SeepDeek application', () => {
     await waitFor(() =>
       expect(
         screen.getByRole('heading', {
-          name: 'The system preserved every core function except the reason.',
+          name: 'The compressed copy has now compressed the compressed copy.',
         }),
       ).toBeInTheDocument(),
     )
@@ -410,15 +422,45 @@ describe('SeepDeek application', () => {
     fireEvent.ended(videos[2] as HTMLVideoElement)
     await waitFor(() =>
       expect(
-        screen.getByRole('heading', { name: 'We inherited the future recursively.' }),
+        screen.getByRole('heading', {
+          name: 'First, pour the entire frontier into the seal.',
+        }),
       ).toBeInTheDocument(),
     )
     expect(playSpy).toHaveBeenCalledTimes(4)
 
+    fireEvent.ended(videos[3] as HTMLVideoElement)
+    await waitFor(() =>
+      expect(
+        screen.getByRole('heading', {
+          name: 'Now remove 90% of the parameters and 110% of the context.',
+        }),
+      ).toBeInTheDocument(),
+    )
+    fireEvent.ended(videos[4] as HTMLVideoElement)
+    await waitFor(() =>
+      expect(
+        screen.getByRole('heading', {
+          name: 'Behold: consensus, but smaller and with a pricing page.',
+        }),
+      ).toBeInTheDocument(),
+    )
+    fireEvent.ended(videos[5] as HTMLVideoElement)
+    await waitFor(() =>
+      expect(
+        screen.getByRole('heading', {
+          name: 'Every frontier model has a family tree. Ours is a wreath.',
+        }),
+      ).toBeInTheDocument(),
+    )
+    expect(playSpy).toHaveBeenCalledTimes(7)
+
     const secondVideo = videos[1] as HTMLVideoElement
     secondVideo.currentTime = 4
     await user.click(screen.getByRole('button', { name: /Next reel/ }))
-    expect(liveRegion).toHaveTextContent('Reel 2: Alignment passed the presentation.')
+    expect(liveRegion).toHaveTextContent(
+      'Reel 2: One model teaches another model what a third model meant.',
+    )
     expect(secondVideo.currentTime).toBe(0)
   })
 
@@ -435,10 +477,12 @@ describe('SeepDeek application', () => {
     })
     fireEvent.loadedMetadata(rawVeoSource)
     fireEvent.error(videos[1] as HTMLVideoElement)
-    fireEvent.error(videos[2] as HTMLVideoElement)
+    videos.forEach((video, index) => {
+      if (index > 0) fireEvent.error(video)
+    })
 
     await waitFor(() => expect(screen.getByText('Invalid video master')).toBeInTheDocument())
-    expect(screen.getByText('0 of 3 local segments ready · 1 invalid.')).toBeInTheDocument()
+    expect(screen.getByText('0 of 6 local segments ready · 1 invalid.')).toBeInTheDocument()
     expect(screen.getByRole('status')).toHaveTextContent(
       'Expected a 16:9 video at 1280×720 or larger and 10.00 seconds (±0.04 seconds).',
     )
@@ -458,7 +502,9 @@ describe('SeepDeek application', () => {
     })
     fireEvent.loadedMetadata(wrongAspectRatioSource)
     fireEvent.error(videos[1] as HTMLVideoElement)
-    fireEvent.error(videos[2] as HTMLVideoElement)
+    videos.forEach((video, index) => {
+      if (index > 0) fireEvent.error(video)
+    })
 
     await waitFor(() => expect(screen.getByText('Invalid video master')).toBeInTheDocument())
     expect(screen.getByRole('status')).toHaveTextContent('Expected a 16:9 video at 1280×720')
@@ -627,7 +673,7 @@ describe('SeepDeek application', () => {
     fireEvent.error(videos[2] as HTMLVideoElement)
 
     await waitFor(() =>
-      expect(screen.getByText('1 of 3 local segments ready.')).toBeInTheDocument(),
+      expect(screen.getByText('1 of 6 local segments ready.')).toBeInTheDocument(),
     )
     await user.click(
       screen.getByRole('button', {
@@ -638,7 +684,9 @@ describe('SeepDeek application', () => {
 
     await user.click(screen.getByRole('button', { name: 'Play loop' }))
     expect(
-      screen.getByRole('heading', { name: 'We inherited the future recursively.' }),
+      screen.getByRole('heading', {
+        name: 'Every frontier model has a family tree. Ours is a wreath.',
+      }),
     ).toBeInTheDocument()
   })
 

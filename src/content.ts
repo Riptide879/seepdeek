@@ -17,7 +17,7 @@ export const siteCopy = {
   heroSecondaryAction: 'Explore careers',
   heroStatus: 'Free while accountability remains in closed beta.',
   archiveTitle: 'Every forecast passed. Reality filed an appeal.',
-  videoTitle: 'Thirty seconds to launch. Rollback not included.',
+  videoTitle: 'Sixty seconds of inherited intelligence. Receipts not included.',
   metricsFootnote: 'Figures independently verified by the department that invented them.',
   careersEyebrow: 'Careers at SeepDeek',
   careersTitle: 'Help optimize tomorrow’s apology.',
@@ -156,37 +156,103 @@ export const videoLoopSegments = [
   {
     src: `/assets/video-loop/${installedVideoAssignments.syntheticProvenance}`,
     expectedFile: installedVideoAssignments.syntheticProvenance,
+    chapter: 'Loop 01 · The inheritance',
     reel: 'Reel 01 · Synthetic provenance',
-    title: 'We inherited the future recursively.',
-    body: 'A fictional model summarizes the models that summarized the internet.',
+    title: 'Every frontier model has a family tree. Ours is a wreath.',
+    body:
+      'SeepDeek distills today’s frontier models, which distilled the open web, private corpora, ' +
+      'human feedback, synthetic answers, and—more recently—other models distilling all of the ' +
+      'above. The knowledge is inherited. The citations are adopted.',
     telemetry: [
-      { label: 'Source confidence', emphasis: '99.4%' },
-      { label: 'Source memory', emphasis: '0.6%' },
+      { label: 'Generations of distillation', emphasis: 'yes' },
+      { label: 'Original thought', emphasis: 'statistically adjacent' },
     ],
     presentationMotion: 'push-in',
+    transitionStyle: 'continuity',
   },
   {
     src: `/assets/video-loop/${installedVideoAssignments.governanceReview}`,
     expectedFile: installedVideoAssignments.governanceReview,
+    chapter: 'Loop 01 · The inheritance',
     reel: 'Reel 02 · Governance review',
-    title: 'Alignment passed the presentation.',
-    body: 'Every risk became a benchmark. Every benchmark became a launch condition.',
+    title: 'One model teaches another model what a third model meant.',
+    body:
+      'Teacher logits become student logits, student logits become synthetic preference data, ' +
+      'and synthetic preference data returns wearing a lanyard that says “ground truth.” ' +
+      'Governance reviewed the loop and praised its excellent circularity.',
     telemetry: [
-      { label: 'Consensus', emphasis: 'generated' },
-      { label: 'Accountability', emphasis: 'deferred' },
+      { label: 'Teachers consulted', emphasis: 'all of them' },
+      { label: 'Parents acknowledged', emphasis: 'pending' },
     ],
     presentationMotion: 'side-drift',
+    transitionStyle: 'continuity',
   },
   {
     src: `/assets/video-loop/${installedVideoAssignments.gracefulDeployment}`,
     expectedFile: installedVideoAssignments.gracefulDeployment,
+    chapter: 'Loop 01 · The inheritance',
     reel: 'Reel 03 · Graceful deployment',
-    title: 'The system preserved every core function except the reason.',
-    body: 'Scale arrived on schedule. Context remains in private preview.',
+    title: 'The compressed copy has now compressed the compressed copy.',
+    body:
+      'Reasoning traces were summarized, the summaries were ranked, the rankings were distilled, ' +
+      'and the distillation was fine-tuned on a benchmark written by a model whose answers were ' +
+      'distilled last Tuesday. Scale arrived. Lineage took the service elevator.',
     telemetry: [
-      { label: 'Availability', emphasis: '99.99%' },
-      { label: 'Agency', emphasis: '0.01%' },
+      { label: 'Model ancestry', emphasis: 'recursive' },
+      { label: 'Family resemblance', emphasis: 'API-compatible' },
     ],
     presentationMotion: 'rise',
+    transitionStyle: 'continuity',
+  },
+  {
+    src: '/assets/video-loop-2/SeepDeek-Loop2-1.mp4',
+    expectedFile: 'SeepDeek-Loop2-1.mp4',
+    chapter: 'Loop 02 · The demonstration',
+    reel: 'Reel 04 · The input',
+    title: 'First, pour the entire frontier into the seal.',
+    body:
+      'Claude-shaped manners, GPT-flavored confidence, Gemini-scale context, Grok-volume ' +
+      'punctuation, open-weight ingenuity, closed-weight mystery, and several already-distilled ' +
+      'models enter from the left. Cardboard boxes preserve the chain of custody.',
+    telemetry: [
+      { label: 'Inputs accepted', emphasis: 'mutually referential' },
+      { label: 'Consent receipts', emphasis: 'decorative' },
+    ],
+    presentationMotion: 'orbit',
+    transitionStyle: 'signal-break',
+  },
+  {
+    src: '/assets/video-loop-2/SeepDeek-Loop2-2.mp4',
+    expectedFile: 'SeepDeek-Loop2-2.mp4',
+    chapter: 'Loop 02 · The demonstration',
+    reel: 'Reel 05 · The process',
+    title: 'Now remove 90% of the parameters and 110% of the context.',
+    body:
+      'A low-poly gear asks one frontier model to grade another frontier model’s imitation of a ' +
+      'third frontier model’s chain of thought. The winner becomes training data. The loser ' +
+      'becomes a safety benchmark. The gear receives Series B funding.',
+    telemetry: [
+      { label: 'Compression ratio', emphasis: 'investor-grade' },
+      { label: 'Something analyzed', emphasis: 'probably' },
+    ],
+    presentationMotion: 'data-rush',
+    transitionStyle: 'synthesis',
+  },
+  {
+    src: '/assets/video-loop-2/SeepDeek-Loop2-3.mp4',
+    expectedFile: 'SeepDeek-Loop2-3.mp4',
+    chapter: 'Loop 02 · The demonstration',
+    reel: 'Reel 06 · The “insight”',
+    title: 'Behold: consensus, but smaller and with a pricing page.',
+    body:
+      'The final model contains distilled traces of every frontier model, plus traces of distilled ' +
+      'models trained on traces of frontier models. It knows everything its teachers agreed ' +
+      'upon—and several things they invented independently in the same tone.',
+    telemetry: [
+      { label: 'Synergistic value', emphasis: 'maximum™' },
+      { label: 'Epistemic warranty', emphasis: 'void where observed' },
+    ],
+    presentationMotion: 'pull-out',
+    transitionStyle: 'insight-bloom',
   },
 ] as const satisfies readonly VideoLoopSegment[]
