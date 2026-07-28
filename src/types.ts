@@ -20,11 +20,8 @@ export interface ArchiveSlide {
 export interface VideoLoopSegment {
   readonly src: string
   readonly expectedFile: string
-  readonly chapter: string
   readonly reel: string
   readonly title: string
-  readonly body: string
-  readonly telemetry: readonly TelemetryItem[]
   readonly presentationMotion: VideoPresentationMotion
   readonly transitionStyle: VideoTransitionStyle
 }

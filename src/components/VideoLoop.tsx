@@ -15,7 +15,6 @@ import {
 } from '../config'
 import { siteCopy, videoLoopSegments } from '../content'
 import { getReducedMotionPreference, useReducedMotion } from '../hooks/useReducedMotion'
-import { TelemetryLine } from './TelemetryLine'
 
 type SegmentAvailability = 'checking' | 'ready' | 'missing' | 'invalid'
 
@@ -527,16 +526,8 @@ export function VideoLoop() {
             </div>
           ) : null}
           <div className="video-loop-overlay">
-            <div className="video-loop-masthead">
-              <span className="slide-brand slide-brand--light">
-                <img src="/assets/seepdeek-logo.png" alt="" />
-              </span>
-            </div>
             <div className="video-loop-copy">
-              <p className="video-loop-chapter">{activeSegment.chapter}</p>
               <h2>{activeSegment.title}</h2>
-              <p className="video-loop-body">{activeSegment.body}</p>
-              <TelemetryLine items={activeSegment.telemetry} />
             </div>
           </div>
 

@@ -179,29 +179,13 @@
   z-index: 3;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-end;
   padding: clamp(24px, 4vw, 64px);
   pointer-events: none;
 }
 
-.video-loop-masthead {
-  display: flex;
-  align-items: flex-start;
-}
-
 .video-loop-copy {
   max-width: 940px;
-}
-
-.video-loop-chapter {
-  margin: 0 0 14px;
-  color: #dce3ff;
-  font-family: ui-monospace, 'SFMono-Regular', Consolas, monospace;
-  font-size: clamp(0.62rem, 1vw, 0.76rem);
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-shadow: 0 2px 14px rgb(0 0 0 / 72%);
-  text-transform: uppercase;
 }
 
 .video-loop-copy h2 {
@@ -212,19 +196,6 @@
   letter-spacing: -0.055em;
   text-shadow: 0 4px 30px rgb(0 0 0 / 48%);
   text-wrap: balance;
-}
-
-.video-loop-body {
-  max-width: 740px;
-  margin: 20px 0 18px;
-  color: #e2e6f1;
-  font-size: clamp(0.82rem, 1.32vw, 1.08rem);
-  line-height: 1.5;
-  text-shadow: 0 2px 16px rgb(0 0 0 / 64%);
-}
-
-.video-loop-copy .telemetry-line {
-  font-size: clamp(0.88rem, 1.5vw, 1.22rem);
 }
 
 .video-loop-controls {
@@ -454,28 +425,12 @@
 }
 
 .video-loop-shell:fullscreen .video-loop-copy,
-.video-loop-shell:fullscreen .video-loop-copy h2,
-.video-loop-shell:fullscreen .video-loop-body,
-.video-loop-shell:fullscreen .video-loop-copy .telemetry-line {
+.video-loop-shell:fullscreen .video-loop-copy h2 {
   max-width: none;
 }
 
 .video-loop-shell:fullscreen .video-loop-copy {
   width: 100%;
-}
-
-.video-loop-shell:fullscreen .video-loop-chapter {
-  margin-bottom: clamp(12px, 1.8vmin, 24px);
-  font-size: clamp(0.75rem, 1.25vmin, 1rem);
-}
-
-.video-loop-shell:fullscreen .video-loop-body,
-.video-loop-shell:fullscreen .video-loop-copy .telemetry-line {
-  font-size: clamp(1.15rem, 2.45vmin, 1.75rem);
-}
-
-.video-loop-shell:fullscreen .video-loop-body {
-  margin-block: clamp(16px, 2.4vmin, 30px);
 }
 
 @media (max-width: 1080px) {
@@ -517,12 +472,6 @@
     font-size: clamp(2.2rem, 9.5vw, 4rem);
   }
 
-  .video-loop-body,
-  .video-loop-copy .telemetry-line {
-    max-width: 92%;
-    font-size: 1rem;
-  }
-
   .video-segment-selectors {
     grid-template-columns: 1fr;
   }
@@ -543,15 +492,6 @@
 
   .video-loop-copy h2 {
     font-size: clamp(2rem, 10.5vw, 3.3rem);
-  }
-
-  .video-loop-body,
-  .video-loop-copy .telemetry-line {
-    max-width: 100%;
-  }
-
-  .video-loop-body {
-    margin-block: 12px;
   }
 
   .video-loop-controls {
@@ -744,17 +684,6 @@
 
   .video-loop-shell:fullscreen .video-loop-copy h2 {
     font-size: clamp(1.65rem, 8.5vh, 3rem);
-  }
-
-  .video-loop-shell:fullscreen .video-loop-body,
-  .video-loop-shell:fullscreen .video-loop-copy .telemetry-line {
-    max-width: none;
-    font-size: 0.9rem;
-    line-height: 1.35;
-  }
-
-  .video-loop-shell:fullscreen .video-loop-body {
-    margin-block: 8px;
   }
 }
 

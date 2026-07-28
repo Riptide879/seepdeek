@@ -357,7 +357,10 @@ describe('SeepDeek application', () => {
     expect(screen.queryByText(/SeepDeek Motion Unit/)).not.toBeInTheDocument()
     expect(screen.queryByText('Fictional transmission')).not.toBeInTheDocument()
     expect(container.querySelector('.video-loop-reel-meta')).not.toBeInTheDocument()
-    expect(container.querySelector('.video-loop-stage .slide-brand--light')).toBeInTheDocument()
+    expect(container.querySelector('.video-loop-stage .slide-brand')).not.toBeInTheDocument()
+    expect(container.querySelector('.video-loop-chapter')).not.toBeInTheDocument()
+    expect(container.querySelector('.video-loop-body')).not.toBeInTheDocument()
+    expect(container.querySelector('.video-loop-copy .telemetry-line')).not.toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'Play loop' })).toBeDisabled()
     expect(screen.getByText('Awaiting the 6 generated MP4 files.')).toBeInTheDocument()
   })
@@ -385,12 +388,8 @@ describe('SeepDeek application', () => {
     await waitFor(() =>
       expect(screen.getByText('All 6 local segments are ready.')).toBeInTheDocument(),
     )
-    const videoTelemetry = container.querySelector('.video-loop-copy .telemetry-line')
-    expect(videoTelemetry?.tagName).toBe('P')
-    expect(videoTelemetry).toHaveTextContent(
-      'Generations of distillation yes · Original thought statistically adjacent',
-    )
-    expect(videoTelemetry?.querySelectorAll('strong')).toHaveLength(2)
+    expect(container.querySelector('.video-loop-copy .telemetry-line')).not.toBeInTheDocument()
+    expect(container.querySelector('.video-loop-body')).not.toBeInTheDocument()
     await waitFor(() => expect(playSpy).toHaveBeenCalledTimes(1))
     expect(container.querySelectorAll('.video-loop-media.is-playing')).toHaveLength(1)
     expect(videos[0]).toHaveClass('is-active', 'is-playing')

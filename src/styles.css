@@ -583,8 +583,7 @@ textarea:focus-visible,
   box-shadow: 0 8px 30px rgb(0 0 0 / 24%);
 }
 
-.archive-stage .slide-brand,
-.video-loop-stage .slide-brand {
+.archive-stage .slide-brand {
   width: min(100%, clamp(300px, 30vw, 460px));
   min-height: 104px;
   padding: 16px 24px;
@@ -1273,8 +1272,7 @@ body:has(.distillation-report) {
     min-height: 46px;
   }
 
-  .archive-stage .slide-brand,
-  .video-loop-stage .slide-brand {
+  .archive-stage .slide-brand {
     width: min(100%, clamp(264px, 62vw, 360px));
     min-height: 92px;
   }
